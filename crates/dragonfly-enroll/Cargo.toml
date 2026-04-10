@@ -1,0 +1,40 @@
+[package]
+name = "dragonfly-enroll"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0"
+authors = ["Riff.CC"]
+description = "Fingerprint enrollment GUI library for Dragonfly"
+repository = "https://github.com/riffcc/dragonfly"
+
+[dependencies]
+# GUI
+iced = { version = "0.13", features = ["tokio"] }
+
+# D-Bus for fprintd communication
+zbus = { version = "4", default-features = false, features = ["tokio"] }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Error handling
+thiserror = "2"
+anyhow = "1"
+
+# Serialization (for config/state)
+serde = { version = "1", features = ["derive"] }
+
+# Logging
+tracing = "0.1"
+
+[dev-dependencies]
+tokio-test = "0.4"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[[bin]]
+name = "dragonfly-enroll"
+path = "src/main.rs"
+
+[lib]
+name = "dragonfly_enroll"
+path = "src/lib.rs"
